@@ -48,9 +48,10 @@ L'analyse croisée a révélé que l'**IRM-01** présente un taux d'erreur globa
 
 ## 📂 Structure du Repository
 
-* `data/` : Jeu de données (CSV).
-* `Script/` : Contient les mesures DAX et le rapport détaillé.
+* `data/` : Jeu de données fictif (CSV).
+* `doc/` : Présentation détaillée du projet (`README_FR.md`).
 * `README.md` : Présentation synthétique (ce fichier).
+* Le fichier Power BI (`.pbix`) n'est pas inclus dans ce dépôt.
 
 ---
 
