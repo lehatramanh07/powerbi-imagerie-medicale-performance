@@ -1,64 +1,52 @@
-# 🏥 Analyse de Performance : Équipements d'Imagerie Médicale
+# Tableau de bord Power BI : équipements d'imagerie médicale
 
-![Visualisation](https://img.shields.io/badge/Visualisation-Power_BI-yellow) ![Calcul](https://img.shields.io/badge/Calcul-DAX_Avancé-blue) ![Secteur](https://img.shields.io/badge/Secteur-Imagerie_Médicale-red) ![Expertise](https://img.shields.io/badge/Expertise-Analyse_de_Risque-green)
+![Power BI](https://img.shields.io/badge/Power_BI-DAX-F2C811?logo=powerbi&logoColor=black)
+![Données](https://img.shields.io/badge/données-fictives-555)
+![Projet](https://img.shields.io/badge/projet_personnel-2025-555)
 
-## 📌 Présentation du Projet
+Exercice de visualisation : à partir de données d'activité **fictives** d'un service d'imagerie (juillet–septembre 2025), comparer l'activité, le coût de maintenance et les erreurs de positionnement de quatre appareils.
 
-Ce projet consiste en une analyse trimestrielle des performances opérationnelles et économiques du parc d'imagerie médicale d'un centre hospitalier. L'objectif est de transformer des données de maintenance et d'utilisation brutes en levier de décision stratégique.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/bc6f0501-c942-49e3-ba0f-587c9df3c985" width="347" alt="Nombre de patients et coût de maintenance par appareil">
+  <img src="https://github.com/user-attachments/assets/c872cd95-94c3-40ec-8d98-2a028505ea0e" width="415" alt="Taux d'erreur de positionnement par protocole">
+</p>
 
-**Résultat clé :** Identification d'une vulnérabilité systémique majeure sur l'unité **IRM-01**, permettant une réduction potentielle de **85% des erreurs critiques** sur les protocoles AVC.
+**En bref.** La radiographie prend en charge le plus de patients pour un coût quasi nul ; le scanner coûte cher mais sert des examens urgents ; l'IRM-01 concentre les erreurs de positionnement. Les données étant inventées et peu nombreuses, ces constats illustrent une démarche, pas une réalité hospitalière.
 
----
+## Données
 
-## 🚀 Objectifs Métier
+Jeu de données créé pour l'exercice : 64 enregistrements journaliers, 940 patients, 4 appareils (IRM-01, IRM-02, scanner CT-01, radiographie XRAY-01). Variables : date, appareil, type d'examen, protocole, durée, nombre de patients, coût de maintenance, erreur de positionnement (oui/non).
 
-* **Optimisation budgétaire :** Réduire de 20% les coûts de maintenance superflus.
-* **Fiabilité clinique :** Identifier les équipements à haut risque (taux d'erreur > 15%).
-* **Aide à la décision :** Passer d'une gestion par les coûts à une gestion par la **valeur clinique**.
+## Méthodes
 
----
+- **Power Query** : typage des dates et des montants, harmonisation des valeurs oui/non.
+- **DAX** : mesures de taux d'erreur (enregistrements avec erreur / total) et de durée moyenne par patient. Le code est détaillé dans [`doc/README_FR.md`](doc/README_FR.md).
+- **Visualisations** : activité vs coût par appareil, erreurs par protocole et par appareil.
 
-## 🛠️ Stack Technique
+## Résultats
 
-* **Outils :** Microsoft Power BI — Power Query (nettoyage, transformation des données) et Data Modeling.
-* **Langage :** DAX (Data Analysis Expressions) pour la création de KPIs dynamiques.
-* **Données :** 940 enregistrements fictifs couvrant 3 équipements majeurs sur 3 mois.
+| Appareil | Patients | Coût de maintenance | Enregistrements avec erreur |
+|---|---|---|---|
+| XRAY-01 | 349 (37 %) | 50 € | 0 / 12 |
+| IRM-01 | 233 (25 %) | 1 200 € | 6 / 18 (33 %) |
+| CT-01 | 189 (20 %) | 7 380 € | 2 / 19 (11 %) |
+| IRM-02 | 169 (18 %) | 0 € | 2 / 15 (13 %) |
 
----
+Les six erreurs de l'IRM-01 concernent toutes le protocole AVC (« Stroke Protocol »).
 
-## 📊 Analyses Clés & Insights
+## Limites
 
-### 1. Performance Économique (ROI vs Risque)
+- **Données fictives** : aucun résultat ne s'applique à un vrai service.
+- **Effectifs minuscules** : 6 erreurs en tout sur l'IRM-01 ; aucun intervalle de confiance n'est calculé.
+- **Appareil et protocole confondus** : 6 des 7 examens AVC ont été faits sur l'IRM-01. Impossible de savoir si les erreurs viennent de la machine ou du protocole.
 
-* **Radiographie (XRAY-01) :** Le "Cheval de Trait" — 37% des patients pour un coût quasi nul.
-* **Scanner (CT-01) :** Coûts élevés mais justifiés par des protocoles critiques et urgents (Stroke Protocol, Brain Trauma, Thorax PE).
-* 👉 **Conclusion :** Le coût seul est un mauvais indicateur ; il faut mesurer la criticité des actes médicaux réalisés.
+## Contenu du dépôt
 
-### 2. Risque Clinique : Le Maillon Faible
+```
+data/   jeu de données fictif (CSV)
+doc/    présentation détaillée, mesures DAX et captures du tableau de bord (README_FR.md)
+```
 
-L'analyse croisée a révélé que l'**IRM-01** présente un taux d'erreur global de **33%**.
+Le fichier Power BI (`.pbix`) n'est pas inclus.
 
-* **Alerte Rouge :** 100% des erreurs sur le "Stroke Protocol" (AVC) proviennent de cette seule machine.
-* **Plan d'action en 3 étapes :**
-  * **J+1 :** Suspension immédiate des protocoles AVC sur l'IRM-01.
-  * **J+15 :** Audit technique complet par les ingénieurs du fabricant (coût estimé : 7 000 €).
-  * **J+30 :** Workshop de remise à niveau pour les techniciens opérant sur l'IRM-01.
-
----
-
-## 📂 Structure du Repository
-
-* `data/` : Jeu de données fictif (CSV).
-* `doc/` : Présentation détaillée du projet (`README_FR.md`).
-* `README.md` : Présentation synthétique (ce fichier).
-* Le fichier Power BI (`.pbix`) n'est pas inclus dans ce dépôt.
-
----
-
-## 💡 Apprentissages
-
-Ce projet démontre l'importance du **Data Storytelling** en milieu hospitalier : ne pas se contenter de chiffres financiers, mais remonter jusqu'à la sécurité du patient.
-
----
-
-*Réalisé par **Lê, H. T. A** — Juillet 2025*
+*LE Ha Tram Anh — projet personnel, 2025*
